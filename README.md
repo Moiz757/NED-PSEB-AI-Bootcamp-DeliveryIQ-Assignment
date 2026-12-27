@@ -35,8 +35,8 @@ DeliveryIQ_Assignment/
 ├── data/
 │   ├── delivery_orders.csv
 │   └── new_orders.csv
-├── reports/                 # generated evaluation reports
-└── artifacts/               # generated model (ignored by git)
+├── reports/                 
+└── artifacts/               
 ```
 
 ## Setup
