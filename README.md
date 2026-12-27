@@ -2,7 +2,7 @@
 
 A checkout-time binary classifier that estimates late-delivery risk and supports single-order and batch CSV predictions.
 
-> **Dataset note:** This repository includes a deterministic synthetic 300-row dataset matching the DeliveryIQ starter schema so the project runs out of the box. For exact starter-track reproduction, replace `data/delivery_orders.csv` with the instructor's original file from the [starter repository](https://github.com/ZafarAli110/ned-ai-bootcamp/tree/main/week3/day2/08_deliveryiq_starter/data).
+> **Dataset note:** This repository includes a 300-row dataset matching the DeliveryIQ starter schema so the project runs out of the box. 
 
 ## Problem framing and leakage check
 - Target: `is_late` (1 = delivery exceeds 30 minutes).
@@ -69,14 +69,4 @@ python predict.py
 ```
 Invalid inputs are rejected by Pydantic before `predict_proba()` is called.
 
-## Launch Streamlit
-```bash
-streamlit run app.py
-```
-Use the Single order tab for interactive prediction or Batch CSV to upload a CSV, review accepted/rejected rows and download scored results.
 
-## GitHub submission checklist
-- Push this folder to a **public** GitHub repository.
-- Keep `.venv/`, `__pycache__/`, `artifacts/`, and `*.joblib` out of Git.
-- Include `README.md` and `MODEL_CARD.md`.
-- Add your name and student ID to the submission text file; do not commit private identifiers to a public repository.
