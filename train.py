@@ -28,13 +28,18 @@ def train_and_save():
     X_pool, X_test, y_pool, y_test = train_test_split(
         X, y, test_size=0.20, random_state=42, stratify=y)
     X_train, X_val, y_train, y_val = train_test_split(
+      
         X_pool, y_pool, test_size=0.25, random_state=42, stratify=y_pool)
 
     candidates = [
-        ("Dummy (most frequent)", DummyClassifier(strategy="most_frequent")),
-        ("Logistic Regression", LogisticRegression(max_iter=1500, class_weight="balanced", random_state=42)),
-        ("Decision Tree (depth=3)", DecisionTreeClassifier(max_depth=3, min_samples_leaf=5, random_state=42, class_weight="balanced")),
-        ("Random Forest (200)", RandomForestClassifier(n_estimators=200, max_depth=5, min_samples_leaf=4, class_weight="balanced", random_state=42)),
+      
+      ("Dummy (most frequent)", DummyClassifier(strategy="most_frequent")),
+      
+      ("Logistic Regression", LogisticRegression(max_iter=1500, class_weight="balanced", random_state=42)),
+      
+      ("Decision Tree (depth=3)", DecisionTreeClassifier(max_depth=3, min_samples_leaf=5, random_state=42, class_weight="balanced")),
+      
+      ("Random Forest (200)", RandomForestClassifier(n_estimators=200, max_depth=5, min_samples_leaf=4, class_weight="balanced", random_state=42)),
     ]
     records, fitted = [], {}
     for name, estimator in candidates:
