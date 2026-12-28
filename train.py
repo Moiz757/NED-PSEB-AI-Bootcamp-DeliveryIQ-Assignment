@@ -39,10 +39,13 @@ def train_and_save():
     records, fitted = [], {}
     for name, estimator in candidates:
         pipe = build_pipeline(estimator)
+      
         pipe.fit(X_train, y_train)
-        probs = pipe.predict_proba(X_val)[:, 1]
+      
+      probs = pipe.predict_proba(X_val)[:, 1]
         pred = (probs >= THRESHOLD).astype(int)
-        records.append({
+      
+records.append({
             "model": name,
             "accuracy": accuracy_score(y_val, pred),
             "precision": precision_score(y_val, pred, zero_division=0),
