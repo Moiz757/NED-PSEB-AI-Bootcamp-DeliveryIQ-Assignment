@@ -10,7 +10,19 @@ st.set_page_config(page_title="DeliveryIQ | Late Delivery Risk", page_icon="🚚
 st.title("🚚 DeliveryIQ")
 st.caption("Checkout-time late-delivery risk estimates. Decision support only; not a guarantee.")
 
+if not ARTIFACT_PATH.exists():
+    st.error("Model not found. Run `python train.py` from this project folder first.")
+    st.stop()
 
+
+
+@st.cache_resource
+def load_model():
+    return joblib.load(ARTIFACT_PATH)
+
+model = load_model()
+threshold = st.slider("Late-risk warning cutoff", 0.10, 0.90, DEFAULT_THRESHOLD, 0.05)
+single_tab, batch_tab, about_tab = st.tabs(["Single order", "Batch CSV", "About the model"])
 
 with single_tab:
     st.subheader("Estimate one order")
