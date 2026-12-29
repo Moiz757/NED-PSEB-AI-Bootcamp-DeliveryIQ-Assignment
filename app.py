@@ -24,27 +24,6 @@ model = load_model()
 threshold = st.slider("Late-risk warning cutoff", 0.10, 0.90, DEFAULT_THRESHOLD, 0.05)
 single_tab, batch_tab, about_tab = st.tabs(["Single order", "Batch CSV", "About the model"])
 
-with single_tab:
-    st.subheader("Estimate one order")
-    c1, c2, c3, c4, c5 = st.columns(5)
-    distance = c1.number_input("Distance (km)", 0.1, 50.0, 6.5, 0.1)
-    items = c2.number_input("Number of items", 1, 50, 3, 1)
-    prep = c3.number_input("Estimated prep (minutes)", 1, 120, 11, 1)
-    rainy = c4.selectbox("Rainy weather?", [0, 1], format_func=lambda x: "Yes" if x else "No")
-    peak = c5.selectbox("Peak hour?", [0, 1], format_func=lambda x: "Yes" if x else "No")
-    if st.button("Predict late-delivery risk", type="primary"):
-        try:
-            result = score_order({
-                "distance_km": distance, "item_count": items,
-                "estimated_prep_mins": prep, "is_rainy": rainy, "is_peak_hour": peak
-            }, threshold=threshold, model=model)
-            st.metric("Estimated probability of late delivery", f"{result['prob_late']:.1%}")
-            if result["warn_late"]:
-                st.warning("Higher late-delivery risk — consider proactive customer communication.")
-            else:
-                st.success("Below the selected warning cutoff.")
-        except Exception as exc:
-            st.error(f"Input rejected: {exc}")
 
 with batch_tab:
     st.subheader("Upload orders CSV")
