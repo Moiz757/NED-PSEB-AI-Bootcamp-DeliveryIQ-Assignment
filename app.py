@@ -1,18 +1,4 @@
-"""Streamlit DeliveryIQ interface: single order + batch CSV scoring."""
-from pathlib import Path
-import joblib
-import pandas as pd
-import streamlit as st
-from predict import ARTIFACT_PATH, score_order, score_dataframe, DEFAULT_THRESHOLD
 
-ROOT = Path(__file__).resolve().parent
-st.set_page_config(page_title="DeliveryIQ | Late Delivery Risk", page_icon="🚚", layout="wide")
-st.title("🚚 DeliveryIQ")
-st.caption("Checkout-time late-delivery risk estimates. Decision support only; not a guarantee.")
-
-if not ARTIFACT_PATH.exists():
-    st.error("Model not found. Run `python train.py` from this project folder first.")
-    st.stop()
 
 
 
